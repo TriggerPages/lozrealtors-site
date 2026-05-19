@@ -1,0 +1,7 @@
+name = "lozrealtors-site"
+compatibility_date = "2026-05-19"
+account_id = "c0e78e324829e93abbaf64fb58cbde58"
+
+[assets]
+directory = "./public"
+not_found_handling = "404-page"
