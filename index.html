@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LOZ Realtors — Lake of the Ozarks Real Estate | Homes, Lakefront Properties & Realtors</title>
+  <meta name="description" content="Lake of the Ozarks real estate directory — browse lakefront homes, luxury properties, top realtors, and neighborhood guides across Porto Cima, Sunrise Beach, Osage Beach and more." />
+  <meta name="keywords" content="Lake of the Ozarks realtor, LOZ homes for sale, Lake of the Ozarks real estate, lakefront property Missouri" />
+  <link rel="canonical" href="https://lozrealtors.com/" />
+
+  <!-- OG Tags -->
+  <meta property="og:title" content="LOZ Realtors — Lake of the Ozarks Real Estate" />
+  <meta property="og:description" content="Discover premier lakefront homes, luxury estates, and top-rated realtors at Lake of the Ozarks. Your definitive LOZ real estate guide." />
+  <meta property="og:image" content="https://lozrealtors.com/images/og-home.jpg" />
+  <meta property="og:url" content="https://lozrealtors.com/" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CDN with custom config -->
+  <script>
+    window.tailwindConfig = {
+      theme: {
+        extend: {
+          colors: {
+            'bg-dark': '#1C1917',
+            'brown-rich': '#78350F',
+            'brown-mid': '#92400E',
+            'cement': '#57534E',
+            'cement-light': '#A8A29E',
+            'accent': '#9F1239',
+            'accent-hover': '#BE123C',
+            'text-warm': '#FEF3C7',
+            'text-muted': '#D6D3D1',
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <script src="https://cdn.tailwindcss.com?plugins=typography"></script>
+  <script>tailwind.config = window.tailwindConfig;</script>
+
+  <style>
+    :root {
+      --bg-dark: #1C1917;
+      --brown-rich: #78350F;
+      --accent: #9F1239;
+      --accent-hover: #BE123C;
+      --text-warm: #FEF3C7;
+      --text-muted: #D6D3D1;
+      --cement: #57534E;
+      --cement-light: #A8A29E;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-muted);
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* ── Ken Burns Hero ── */
+    #hero {
+      position: relative;
+      height: 100vh;
+      min-height: 600px;
+      overflow: hidden;
+    }
+
+    .hero-slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 1.2s ease-in-out;
+      z-index: 0;
+    }
+    .hero-slide.active { opacity: 1; z-index: 1; }
+    .hero-slide.prev   { opacity: 0; z-index: 2; }
+
+    .hero-slide video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(28,25,23,0.30) 0%,
+        rgba(28,25,23,0.10) 40%,
+        rgba(28,25,23,0.65) 80%,
+        rgba(28,25,23,0.92) 100%
+      );
+      z-index: 3;
+    }
+
+    .hero-content {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 0 1.5rem;
+    }
+
+    /* ── Header ── */
+    #site-header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      transition: background 0.4s ease, backdrop-filter 0.4s ease;
+      padding: 1.25rem 2rem;
+    }
+    #site-header.scrolled {
+      background: rgba(28,25,23,0.97);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(168,162,158,0.12);
+    }
+
+    /* ── Scroll reveal ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.75s ease, transform 0.75s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-left {
+      opacity: 0;
+      transform: translateX(-40px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .reveal-left.visible { opacity: 1; transform: translateX(0); }
+    .reveal-right {
+      opacity: 0;
+      transform: translateX(40px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .reveal-right.visible { opacity: 1; transform: translateX(0); }
+
+    /* Stagger delays */
+    .delay-100 { transition-delay: 0.1s; }
+    .delay-200 { transition-delay: 0.2s; }
+    .delay-300 { transition-delay: 0.3s; }
+    .delay-400 { transition-delay: 0.4s; }
+    .delay-500 { transition-delay: 0.5s; }
+
+    /* ── Ghost numbers ── */
+    .ghost-number {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(6rem, 14vw, 11rem);
+      font-weight: 700;
+      color: rgba(168,162,158,0.06);
+      position: absolute;
+      top: -1.5rem;
+      left: -0.5rem;
+      line-height: 1;
+      user-select: none;
+      pointer-events: none;
+      letter-spacing: -0.04em;
+    }
+
+    /* ── Parallax sections ── */
+    .parallax-bg {
+      background-attachment: fixed;
+      background-size: cover;
+      background-position: center;
+    }
+
+    /* ── Property cards ── */
+    .property-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 4px;
+      background: #2a2522;
+      cursor: pointer;
+    }
+    .property-card-img {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    @media (min-width: 768px) {
+      .property-card-img { height: 340px; }
+    }
+    .property-card:hover .property-card-img { transform: scale(1.06); }
+    .property-card-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(28,25,23,0.90) 0%, rgba(28,25,23,0.0) 55%);
+      transition: opacity 0.4s;
+    }
+    .property-card:hover .property-card-overlay { opacity: 0.85; }
+    .property-card-info {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      padding: 1.25rem 1.5rem;
+    }
+
+    /* ── Neighborhood cards ── */
+    .neighborhood-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 4px;
+      height: 320px;
+      cursor: pointer;
+    }
+    .neighborhood-card-bg {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    .neighborhood-card:hover .neighborhood-card-bg { transform: scale(1.07); }
+    .neighborhood-card-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(28,25,23,0.92) 0%, rgba(28,25,23,0.35) 100%);
+    }
+    .neighborhood-card-content {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      padding: 2rem 1.75rem;
+    }
+
+    /* ── Resource cards ── */
+    .resource-card {
+      border: 1px solid rgba(168,162,158,0.12);
+      border-radius: 4px;
+      padding: 2rem;
+      background: rgba(42,37,34,0.4);
+      transition: border-color 0.3s, background 0.3s;
+    }
+    .resource-card:hover {
+      border-color: rgba(159,18,57,0.5);
+      background: rgba(42,37,34,0.7);
+    }
+
+    /* ── Stats bar ── */
+    .stat-divider {
+      width: 1px;
+      height: 3rem;
+      background: rgba(168,162,158,0.2);
+    }
+
+    /* ── CTA Section ── */
+    .cta-split {
+      background: linear-gradient(135deg, rgba(120,53,15,0.15) 0%, rgba(159,18,57,0.10) 100%);
+      border-top: 1px solid rgba(120,53,15,0.25);
+      border-bottom: 1px solid rgba(120,53,15,0.25);
+    }
+
+    /* ── Buttons ── */
+    .btn-accent {
+      background: var(--accent);
+      color: #fff;
+      font-family: 'Inter', sans-serif;
+      font-weight: 500;
+      font-size: 0.8125rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.875rem 2.25rem;
+      border: none;
+      cursor: pointer;
+      transition: background 0.25s, transform 0.2s;
+      display: inline-block;
+      text-decoration: none;
+    }
+    .btn-accent:hover { background: var(--accent-hover); transform: translateY(-1px); }
+
+    .btn-outline {
+      border: 1px solid rgba(254,243,199,0.4);
+      color: var(--text-warm);
+      font-family: 'Inter', sans-serif;
+      font-weight: 500;
+      font-size: 0.8125rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.875rem 2.25rem;
+      cursor: pointer;
+      transition: border-color 0.25s, color 0.25s, background 0.25s;
+      display: inline-block;
+      text-decoration: none;
+    }
+    .btn-outline:hover {
+      border-color: rgba(254,243,199,0.9);
+      background: rgba(254,243,199,0.06);
+    }
+
+    /* ── Section label ── */
+    .section-label {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.6875rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    /* ── Footer ── */
+    footer {
+      border-top: 1px solid rgba(168,162,158,0.10);
+    }
+    footer a { transition: color 0.25s; }
+    footer a:hover { color: var(--text-warm); }
+
+    /* ── Scroll indicator ── */
+    .scroll-indicator {
+      animation: bounce 2.5s ease-in-out infinite;
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(8px); }
+    }
+
+    /* ── Nav dots ── */
+    .hero-nav-dots {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 5;
+      display: flex;
+      gap: 0.5rem;
+    }
+    .hero-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(254,243,199,0.35);
+      cursor: pointer;
+      transition: background 0.3s, transform 0.3s;
+    }
+    .hero-dot.active {
+      background: var(--text-warm);
+      transform: scale(1.4);
+    }
+
+    /* ── Mobile menu ── */
+    #mobile-menu {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(28,25,23,0.98);
+      z-index: 200;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2.5rem;
+    }
+    #mobile-menu.open { display: flex; }
+
+    /* ── Section number positioning ── */
+    .section-relative { position: relative; }
+  </style>
+
+  <!-- Schema.org -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "RealEstateAgent",
+    "name": "LOZ Realtors",
+    "description": "Premier real estate directory and showcase for Lake of the Ozarks — connecting buyers, sellers, and top-rated agents across Missouri's most sought-after lake community.",
+    "url": "https://lozrealtors.com",
+    "areaServed": {
+      "@type": "Place",
+      "name": "Lake of the Ozarks, Missouri"
+    },
+    "hasMap": "https://maps.google.com/?q=Lake+of+the+Ozarks,+Missouri",
+    "sameAs": []
+  }
+  </script>
+</head>
+
+<body class="antialiased">
+
+  <!-- ═══════════════════════════════════════════ HEADER ══ -->
+  <header id="site-header">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+
+      <!-- Logo -->
+      <a href="/" class="flex items-center gap-3 text-decoration-none group">
+        <div class="flex flex-col leading-none">
+          <span style="font-family:'Playfair Display',serif; font-size:1.375rem; font-weight:700; color:#FEF3C7; letter-spacing:0.08em;">LOZ REALTORS</span>
+          <span style="font-size:0.5625rem; letter-spacing:0.25em; text-transform:uppercase; color:#A8A29E; font-weight:500; margin-top:2px;">LAKE OF THE OZARKS</span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden md:flex items-center gap-8">
+        <a href="/#properties" style="font-size:0.75rem; letter-spacing:0.15em; text-transform:uppercase; color:#D6D3D1; font-weight:500;" class="hover:text-amber-100 transition-colors">Properties</a>
+        <a href="/#neighborhoods" style="font-size:0.75rem; letter-spacing:0.15em; text-transform:uppercase; color:#D6D3D1; font-weight:500;" class="hover:text-amber-100 transition-colors">Neighborhoods</a>
+        <a href="/#realtors" style="font-size:0.75rem; letter-spacing:0.15em; text-transform:uppercase; color:#D6D3D1; font-weight:500;" class="hover:text-amber-100 transition-colors">Realtors</a>
+        <a href="/#resources" style="font-size:0.75rem; letter-spacing:0.15em; text-transform:uppercase; color:#D6D3D1; font-weight:500;" class="hover:text-amber-100 transition-colors">Resources</a>
+        <a href="/#contact" style="font-size:0.75rem; letter-spacing:0.15em; text-transform:uppercase; color:#D6D3D1; font-weight:500;" class="hover:text-amber-100 transition-colors">Contact</a>
+      </nav>
+
+      <!-- Search + Hamburger -->
+      <div class="flex items-center gap-4">
+        <a href="/#properties" class="btn-accent hidden md:inline-block" style="padding:0.625rem 1.5rem;">
+          Search
+        </a>
+        <button id="menu-toggle" class="md:hidden flex flex-col gap-1.5 p-1" aria-label="Open menu">
+          <span class="block w-6 h-0.5 bg-amber-50"></span>
+          <span class="block w-6 h-0.5 bg-amber-50"></span>
+          <span class="block w-4 h-0.5 bg-amber-50 ml-auto"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Menu -->
+  <div id="mobile-menu" role="dialog" aria-modal="true">
+    <button id="menu-close" class="absolute top-6 right-6 text-amber-100 text-2xl" aria-label="Close menu">&#215;</button>
+    <a href="/#properties" class="mobile-nav-link" onclick="closeMobileMenu()" style="font-family:'Playfair Display',serif; font-size:2rem; color:#FEF3C7;">Properties</a>
+    <a href="/#neighborhoods" class="mobile-nav-link" onclick="closeMobileMenu()" style="font-family:'Playfair Display',serif; font-size:2rem; color:#FEF3C7;">Neighborhoods</a>
+    <a href="/#realtors" class="mobile-nav-link" onclick="closeMobileMenu()" style="font-family:'Playfair Display',serif; font-size:2rem; color:#FEF3C7;">Realtors</a>
+    <a href="/#resources" class="mobile-nav-link" onclick="closeMobileMenu()" style="font-family:'Playfair Display',serif; font-size:2rem; color:#FEF3C7;">Resources</a>
+    <a href="/#contact" class="mobile-nav-link" onclick="closeMobileMenu()" style="font-family:'Playfair Display',serif; font-size:2rem; color:#FEF3C7;">Contact</a>
+    <a href="/#properties" class="btn-accent mt-4" onclick="closeMobileMenu()">Search Properties</a>
+  </div>
+
+
+  <!-- ═══════════════════════════════════════════ HERO ══ -->
+  <section id="hero" aria-label="Hero — Lake of the Ozarks real estate">
+
+    <!-- Video slides -->
+    <div id="hero-slides">
+      <!-- Slides rendered by JS -->
+    </div>
+
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content">
+      <p class="section-label mb-5 reveal" style="color:rgba(254,243,199,0.55);">Lake of the Ozarks, Missouri</p>
+      <h1 style="font-family:'Playfair Display',serif; font-size:clamp(2.75rem,7vw,5.5rem); font-weight:700; color:#FEF3C7; line-height:1.08; letter-spacing:-0.02em; max-width:820px;" class="reveal delay-100">
+        Find Your Place<br/><em>on the Lake.</em>
+      </h1>
+      <p style="font-size:clamp(1rem,2vw,1.25rem); color:rgba(214,211,209,0.85); max-width:540px; margin-top:1.5rem; line-height:1.65; font-weight:300;" class="reveal delay-200">
+        Lake of the Ozarks Real Estate — Discover premier lakefront estates, connect with top-rated agents, and find the home that moves with the water.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 mt-10 reveal delay-300">
+        <a href="#properties" class="btn-accent">Browse Properties</a>
+        <a href="#neighborhoods" class="btn-outline">Explore Neighborhoods</a>
+      </div>
+    </div>
+
+    <!-- Nav dots -->
+    <div class="hero-nav-dots" id="hero-dots"></div>
+
+    <!-- Scroll cue -->
+    <div class="scroll-indicator" style="position:absolute;bottom:2.25rem;right:2.5rem;z-index:5;display:flex;flex-direction:column;align-items:center;gap:0.5rem;">
+      <span style="font-size:0.5625rem;letter-spacing:0.25em;text-transform:uppercase;color:rgba(168,162,158,0.6);font-weight:500;writing-mode:vertical-rl;transform:rotate(180deg);">Scroll</span>
+      <svg width="14" height="22" viewBox="0 0 14 22" fill="none" style="color:rgba(168,162,158,0.5)">
+        <rect x="1" y="1" width="12" height="20" rx="6" stroke="currentColor" stroke-width="1.2"/>
+        <rect x="6" y="5" width="2" height="5" rx="1" fill="currentColor"/>
+      </svg>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════ STATS BAR ══ -->
+  <section style="background:rgba(42,37,34,0.6); border-top:1px solid rgba(168,162,158,0.10); border-bottom:1px solid rgba(168,162,158,0.10);">
+    <div class="max-w-7xl mx-auto px-6 py-10">
+      <div class="flex flex-wrap justify-center md:justify-between items-center gap-8 md:gap-4">
+
+        <div class="text-center reveal">
+          <p style="font-family:'Playfair Display',serif; font-size:2.25rem; font-weight:700; color:#FEF3C7; line-height:1;">54</p>
+          <p style="font-size:0.6875rem; letter-spacing:0.18em; text-transform:uppercase; color:#A8A29E; margin-top:0.375rem; font-weight:500;">Miles of Shoreline</p>
+        </div>
+
+        <div class="stat-divider hidden md:block"></div>
+
+        <div class="text-center reveal delay-100">
+          <p style="font-family:'Playfair Display',serif; font-size:2.25rem; font-weight:700; color:#FEF3C7; line-height:1;">1,150</p>
+          <p style="font-size:0.6875rem; letter-spacing:0.18em; text-transform:uppercase; color:#A8A29E; margin-top:0.375rem; font-weight:500;">Miles of Coastline</p>
+        </div>
+
+        <div class="stat-divider hidden md:block"></div>
+
+        <div class="text-center reveal delay-200">
+          <p style="font-family:'Playfair Display',serif; font-size:2.25rem; font-weight:700; color:#FEF3C7; line-height:1;">Top 10</p>
+          <p style="font-size:0.6875rem; letter-spacing:0.18em; text-transform:uppercase; color:#A8A29E; margin-top:0.375rem; font-weight:500;">Boating Destination</p>
+        </div>
+
+        <div class="stat-divider hidden md:block"></div>
+
+        <div class="text-center reveal delay-300">
+          <p style="font-family:'Playfair Display',serif; font-size:2.25rem; font-weight:700; color:#FEF3C7; line-height:1;">365</p>
+          <p style="font-size:0.6875rem; letter-spacing:0.18em; text-transform:uppercase; color:#A8A29E; margin-top:0.375rem; font-weight:500;">Year-Round Lake Living</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════ FEATURED PROPERTIES ══ -->
+  <section id="properties" style="padding:7rem 0;" class="section-relative">
+    <div class="ghost-number">02</div>
+    <div class="max-w-7xl mx-auto px-6">
+
+      <div class="mb-14 reveal">
+        <p class="section-label mb-3">Featured Listings</p>
+        <h2 style="font-family:'Playfair Display',serif; font-size:clamp(2rem,4vw,3rem); font-weight:700; color:#FEF3C7; line-height:1.15; letter-spacing:-0.02em; max-width:540px;">
+          Premier Lakefront<br/>Properties
+        </h2>
+        <div style="width:48px; height:2px; background:var(--accent); margin-top:1.25rem;"></div>
+      </div>
+
+      <!-- Property grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+        <!-- Las Campanas -->
+        <a href="properties/las-campanas.html" class="property-card reveal delay-100">
+          <img src="https://loz-media.triggerpage.workers.dev/images/properties/las-campanas/hero.jpg" alt="Las Campanas lakefront estate, Porto Cima, Lake of the Ozarks — Mediterranean architecture with infinity pool" class="property-card-img" loading="lazy" />
+          <div class="property-card-overlay"></div>
+          <div class="property-card-info">
+            <p style="font-size:0.6875rem; letter-spacing:0.15em; text-transform:uppercase; color:var(--accent); font-weight:500; margin-bottom:0.375rem;">Porto Cima</p>
+            <h3 style="font-family:'Playfair Display',serif; font-size:1.375rem; font-weight:600; color:#FEF3C7; margin-bottom:0.25rem;">1000 Las Campanas Dr</h3>
+            <div class="flex items-center gap-4 mt-1">
+              <span style="font-size:1.125rem; font-weight:600; color:#FEF3C7;">$2,495,000</span>
+              <span style="font-size:0.75rem; color:#A8A29E;">5bd · 5ba · 5,200 sqft</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Country Club -->
+        <a href="properties/country-club.html" class="property-card reveal delay-200">
+          <img src="https://loz-media.triggerpage.workers.dev/images/properties/country-club/hero.jpg" alt="Country Club Drive contemporary estate, Lake Ozark, Lake of the Ozarks — stone-and-glass lakefront home" class="property-card-img" loading="lazy" />
+          <div class="property-card-overlay"></div>
+          <div class="property-card-info">
+            <p style="font-size:0.6875rem; letter-spacing:0.15em; text-transform:uppercase; color:var(--accent); font-weight:500; margin-bottom:0.375rem;">Lake Ozark</p>
+            <h3 style="font-family:'Playfair Display',serif; font-size:1.375rem; font-weight:600; color:#FEF3C7; margin-bottom:0.25rem;">971 Country Club Dr</h3>
+            <div class="flex items-center gap-4 mt-1">
+              <span style="font-size:1.125rem; font-weight:600; color:#FEF3C7;">$1,195,000</span>
+              <span style="font-size:0.75rem; color:#A8A29E;">4bd · 4ba · 3,800 sqft</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Muirfield -->
+        <a href="properties/muirfield.html" class="property-card reveal delay-300">
+          <img src="https://loz-media.triggerpage.workers.dev/images/properties/muirfield/hero.jpg" alt="Muirfield Drive lakefront home, Sunrise Beach, Lake of the Ozarks — panoramic sunset views and covered dock" class="property-card-img" loading="lazy" />
+          <div class="property-card-overlay"></div>
+          <div class="property-card-info">
+            <p style="font-size:0.6875rem; letter-spacing:0.15em; text-transform:uppercase; color:var(--accent); font-weight:500; margin-bottom:0.375rem;">Sunrise Beach</p>
+            <h3 style="font-family:'Playfair Display',serif; font-size:1.375rem; font-weight:600; color:#FEF3C7; margin-bottom:0.25rem;">889 Muirfield Dr</h3>
+            <div class="flex items-center gap-4 mt-1">
+              <span style="font-size:1.125rem; font-weight:600; color:#FEF3C7;">$895,000</span>
+              <span style="font-size:0.75rem; color:#A8A29E;">4bd · 3ba · 2,900 sqft</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Torino -->
+        <a href="properties/torino.html" class="property-card reveal delay-400">
+          <img src="https://loz-media.triggerpage.workers.dev/images/properties/torino/hero.jpg" alt="Torino Circle lakefront home, Osage Beach, Lake of the Ozarks — private cove with main channel access" class="property-card-img" loading="lazy" />
+          <div class="property-card-overlay"></div>
+          <div class="property-card-info">
+            <p style="font-size:0.6875rem; letter-spacing:0.15em; text-transform:uppercase; color:var(--accent); font-weight:500; margin-bottom:0.375rem;">Osage Beach</p>
+            <h3 style="font-family:'Playfair Display',serif; font-size:1.375rem; font-weight:600; color:#FEF3C7; margin-bottom:0.25rem;">1698 Torino Cir</h3>
+            <div class="flex items-center gap-4 mt-1">
+              <span style="font-size:1.125rem; font-weight:600; color:#FEF3C7;">$749,000</span>
+              <span style="font-size:0.75rem; color:#A8A29E;">3bd · 3ba · 2,400 sqft</span>
+            </div>
+          </div>
+        </a>
+
+      </div>
+
+      <div class="text-center mt-12 reveal">
+        <a href="properties/via-appia.html" class="btn-outline" style="margin-right:1rem;">See More Properties</a>
+        <a href="#contact" class="btn-accent">Request a Showing</a>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════ NEIGHBORHOODS ══ -->
+  <section id="neighborhoods" style="padding:7rem 0; background:rgba(20,18,17,0.6);" class="section-relative">
+    <div class="ghost-number" style="right:-0.5rem; left:auto; top:-1rem;">03</div>
+    <div class="max-w-7xl mx-auto px-6">
+
+      <div class="mb-14 reveal">
+        <p class="section-label mb-3">Where to Live</p>
+        <h2 style="font-family:'Playfair Display',serif; font-size:clamp(2rem,4vw,3rem); font-weight:700; color:#FEF3C7; line-height:1.15; letter-spacing:-0.02em;">
+          Explore the<br/>Communities
+        </h2>
+        <div style="width:48px; height:2px; background:var(--accent); margin-top:1.25rem;"></div>
+      </div>
+
+      <!-- 5-card neighborhood grid: 2+3 -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+
+        <!-- Porto Cima -->
+        <a href="neighborhoods/porto-cima.html" class="neighborhood-card reveal delay-100">
+          <div class="neighborhood-card-bg" style="background-image:url('https://loz-media.triggerpage.workers.dev/images/realty/realty_001.jpg'); background-color:#2a2522;"></div>
+          <div class="neighborhood-card-overlay"></div>
+          <div class="neighborhood-card-content">
+            <p style="font-size:0.625rem; letter-spacing:0.22em; text-transform:uppercase; color:var(--accent); font-weight:500; margin-bottom:0.5rem;">Gated Resort Community</p>
+            <h3 style="font-family:'Playfair Display',serif; font-size:1.5rem; font-weight:700; color:#FEF3C7; margin-bottom:0.5rem;">Porto Cima</h3>
+            <p style="font-size:0.8125rem; color:#A8A29E; line-height:1.6;">Golf, marina, resort amenities. The pinnacle of LOZ lakefront living.</p>
+          </div>
+        </a>
+
+        <!-- Sunrise Beach -->
+        <a href="neighborhoods/sunrise-beach.html" class="neighborhood-card reveal delay-200">
+          <div class="neighborhood-card-bg" style="background-image:url('https://loz-media.triggerpage.workers.dev/images/loz/aerial_001.webp'); background-color:#2a2522;"></div>
+          <div class="neighborhood-card-overlay"></div>
+          <div class="neighborhood-card-content">
+            <p style="font-size:0.625rem; letter-spacing:0.22em; text-transform:uppercase; color:var(--accent); font-weight:500; margin-bottom:0.5rem;">North Arm · Residential</p>
+            <h3 style="font-family:'Playfair Display',serif; font-size:1.5rem; font-weight:700; color:#FEF3C7; margin-bottom:0.5rem;">Sunrise Beach</h3>
+            <p style="font-size:0.8125rem; color:#A8A29E; line-height:1.6;">Intimate lakefront living on the north arm — quiet coves, stunning sunsets.</p>
+          </div>
+        </a>
+
+        <!-- Osage Beach -->
+        <a href="neighborhoods/osage-beach.html" class="neighborhood-card reveal delay-300">
+          <div class="neighborhood-card-bg" style="background-image:url('https://loz-media.triggerpage.workers.dev/images/loz/aerial_002.webp'); background-color:#2a2522;"></div>
+          <div class="neighborhood-card-overlay"></div>
+          <div class="neighborhood-card-content">
+            <p style="font-size:0.625rem; letter-spacing:0.22em; text-transform:uppercase; color:var(--accent); font-weight:500; margin-bottom:0.5rem;">Commercial Hub</p>
+            <h3 style="font-family:'Playfair Display',serif; font-size:1.5rem; font-weight:700; color:#FEF3C7; margin-bottom:0.5rem;">Osage Beach</h3>
+            <p style="font-size:0.8125rem; color:#A8A29E; line-height:1.6;">Year-round services, accessible location, and affordable lakefront entries.</p>
+          </div>
+        </a>
+
+        <!-- Lake Ozark -->
+        <a href="neighborhoods/lake-ozark.html" class="neighborhood-card reveal delay-200">
+          <div class="neighborhood-card-bg" style="background-image:url('https://loz-media.triggerpage.workers.dev/images/loz/aerial_003.webp'); background-color:#2a2522;"></div>
+          <div class="neighborhood-card-overlay"></div>
+          <div class="neighborhood-card-content">
+            <p style="font-size:0.625rem; letter-spacing:0.22em; text-transform:uppercase; color:var(--accent); font-weight:500; margin-bottom:0.5rem;">Historic Heart of the Lake</p>
+            <h3 style="font-family:'Playfair Display',serif; font-size:1.5rem; font-weight:700; color:#FEF3C7; margin-bottom:0.5rem;">Lake Ozark</h3>
+            <p style="font-size:0.8125rem; color:#A8A29E; line-height:1.6;">Bagnell Dam, the iconic Strip, and a vibrant year-round community.</p>
+          </div>
+        </a>
+
+        <!-- Camdenton -->
+        <a href="neighborhoods/camdenton.html" class="neighborhood-card reveal delay-300">
+          <div class="neighborhood-card-bg" style="background-image:url('https://loz-media.triggerpage.workers.dev/images/loz/aerial_004.webp'); background-color:#2a2522;"></div>
+          <div class="neighborhood-card-overlay"></div>
+          <div class="neighborhood-card-content">
+            <p style="font-size:0.625rem; letter-spacing:0.22em; text-transform:uppercase; color:var(--accent); font-weight:500; margin-bottom:0.5rem;">Camden County · Family Friendly</p>
+            <h3 style="font-family:'Playfair Display',serif; font-size:1.5rem; font-weight:700; color:#FEF3C7; margin-bottom:0.5rem;">Camdenton</h3>
+            <p style="font-size:0.8125rem; color:#A8A29E; line-height:1.6;">County seat, Ha Ha Tonka access, diverse lake frontage for every lifestyle.</p>
+          </div>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════ REALTOR CTA ══ -->
+  <section id="realtors" class="cta-split section-relative" style="padding:7rem 0;">
+    <div class="ghost-number" style="left:auto; right:-0.5rem;">04</div>
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+
+        <!-- Left -->
+        <div class="reveal-left">
+          <p class="section-label mb-4">The LOZ Agent Network</p>
+          <h2 style="font-family:'Playfair Display',serif; font-size:clamp(2rem,4vw,3rem); font-weight:700; color:#FEF3C7; line-height:1.15; letter-spacing:-0.02em;">
+            Represented<br/>by the Best.
+          </h2>
+          <div style="width:48px; height:2px; background:var(--accent); margin:1.5rem 0;"></div>
+          <p style="font-size:1rem; line-height:1.75; color:#D6D3D1; max-width:460px;">
+            Every property in our directory is represented by a vetted Lake of the Ozarks real estate specialist — agents who live here, boat here, and know every cove, channel, and community by name. When you're buying or selling a lakefront home, local expertise isn't a luxury. It's the difference.
+          </p>
+          <p style="font-size:1rem; line-height:1.75; color:#D6D3D1; max-width:460px; margin-top:1rem;">
+            Our curated realtor network includes specialists in luxury lakefront estates, resort community purchases, investment properties, and first-time LOZ buyers — so you're matched with the right agent for the right transaction.
+          </p>
+          <div class="flex flex-col sm:flex-row gap-4 mt-10">
+            <a href="#contact" class="btn-accent">Browse Realtors</a>
+            <a href="resources/financing.html" class="btn-outline">Financing Guide</a>
+          </div>
+        </div>
+
+        <!-- Right — Agent card mockup -->
+        <div class="reveal-right">
+          <div style="background:rgba(42,37,34,0.7); border:1px solid rgba(168,162,158,0.12); border-radius:4px; padding:2.5rem; position:relative; overflow:hidden;">
+            <div style="position:absolute; top:0; left:0; right:0; height:4px; background:linear-gradient(90deg,var(--accent),var(--brown-rich));"></div>
+
+            <!-- Agent placeholder -->
+            <div class="flex items-start gap-5 mb-6">
+              <div style="width:72px; height:72px; border-radius:50%; background:linear-gradient(135deg,#78350F,#9F1239); flex-shrink:0; display:flex; align-items:center; justify-content:center;">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" style="color:#FEF3C7" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12z" fill="currentColor" opacity="0.8"/>
+                  <path d="M12 13.8c-5.16 0-9.6 2.64-9.6 5.9v1.1h19.2v-1.1c0-3.26-4.44-5.9-9.6-5.9z" fill="currentColor" opacity="0.8"/>
+                </svg>
+              </div>
+              <div>
+                <p style="font-family:'Playfair Display',serif; font-size:1.25rem; font-weight:600; color:#FEF3C7;">Sarah Whitmore</p>
+                <p style="font-size:0.75rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--accent); margin-top:0.25rem;">Luxury Lakefront Specialist</p>
+                <p style="font-size:0.8125rem; color:#A8A29E; margin-top:0.375rem;">Porto Cima · Sunrise Beach · Lake Ozark</p>
+              </div>
+            </div>
+
+            <div style="border-top:1px solid rgba(168,162,158,0.12); padding-top:1.5rem;" class="grid grid-cols-3 gap-4 text-center mb-6">
+              <div>
+                <p style="font-family:'Playfair Display',serif; font-size:1.5rem; color:#FEF3C7; font-weight:700;">$42M</p>
+                <p style="font-size:0.625rem; letter-spacing:0.12em; text-transform:uppercase; color:#A8A29E; margin-top:0.25rem;">Volume '24</p>
+              </div>
+              <div>
+                <p style="font-family:'Playfair Display',serif; font-size:1.5rem; color:#FEF3C7; font-weight:700;">18</p>
+                <p style="font-size:0.625rem; letter-spacing:0.12em; text-transform:uppercase; color:#A8A29E; margin-top:0.25rem;">Closed</p>
+              </div>
+              <div>
+                <p style="font-family:'Playfair Display',serif; font-size:1.5rem; color:#FEF3C7; font-weight:700;">12yr</p>
+                <p style="font-size:0.625rem; letter-spacing:0.12em; text-transform:uppercase; color:#A8A29E; margin-top:0.25rem;">LOZ Exp.</p>
+              </div>
+            </div>
+
+            <a href="#contact" class="btn-accent" style="width:100%; text-align:center; display:block;">Connect with Sarah</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════ RESOURCES ══ -->
+  <section id="resources" style="padding:7rem 0;" class="section-relative">
+    <div class="ghost-number">05</div>
+    <div class="max-w-7xl mx-auto px-6">
+
+      <div class="mb-14 reveal">
+        <p class="section-label mb-3">Tools &amp; Guides</p>
+        <h2 style="font-family:'Playfair Display',serif; font-size:clamp(2rem,4vw,3rem); font-weight:700; color:#FEF3C7; line-height:1.15; letter-spacing:-0.02em;">
+          Everything You Need<br/>to Move Forward
+        </h2>
+        <div style="width:48px; height:2px; background:var(--accent); margin-top:1.25rem;"></div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+
+        <!-- Card 1 -->
+        <a href="#properties" class="resource-card reveal delay-100" style="text-decoration:none;">
+          <div style="width:48px; height:48px; border-radius:2px; background:rgba(159,18,57,0.15); border:1px solid rgba(159,18,57,0.3); display:flex; align-items:center; justify-content:center; margin-bottom:1.5rem;">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="color:var(--accent)">
+              <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+              <path d="M9 22V12h6v10" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <h3 style="font-family:'Playfair Display',serif; font-size:1.125rem; font-weight:600; color:#FEF3C7; margin-bottom:0.75rem;">Start Your Search</h3>
+          <p style="font-size:0.875rem; color:#A8A29E; line-height:1.65;">Browse all current LOZ listings by price, location, and property type.</p>
+        </a>
+
+        <!-- Card 2 -->
+        <a href="resources/financing.html" class="resource-card reveal delay-200" style="text-decoration:none;">
+          <div style="width:48px; height:48px; border-radius:2px; background:rgba(159,18,57,0.15); border:1px solid rgba(159,18,57,0.3); display:flex; align-items:center; justify-content:center; margin-bottom:1.5rem;">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="color:var(--accent)">
+              <rect x="2" y="5" width="20" height="14" rx="2" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M2 10h20" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+          </div>
+          <h3 style="font-family:'Playfair Display',serif; font-size:1.125rem; font-weight:600; color:#FEF3C7; margin-bottom:0.75rem;">Lake Financing Guide</h3>
+          <p style="font-size:0.875rem; color:#A8A29E; line-height:1.65;">Second-home loans, dock financing, local lenders, and LOZ market trends.</p>
+        </a>
+
+        <!-- Card 3 -->
+        <a href="#neighborhoods" class="resource-card reveal delay-300" style="text-decoration:none;">
+          <div style="width:48px; height:48px; border-radius:2px; background:rgba(159,18,57,0.15); border:1px solid rgba(159,18,57,0.3); display:flex; align-items:center; justify-content:center; margin-bottom:1.5rem;">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="color:var(--accent)">
+              <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" stroke="currentColor" stroke-width="1.5"/>
+              <circle cx="12" cy="9" r="2.5" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+          </div>
+          <h3 style="font-family:'Playfair Display',serif; font-size:1.125rem; font-weight:600; color:#FEF3C7; margin-bottom:0.75rem;">Neighborhood Guide</h3>
+          <p style="font-size:0.875rem; color:#A8A29E; line-height:1.65;">Compare Porto Cima, Sunrise Beach, Osage Beach, Lake Ozark, and Camdenton.</p>
+        </a>
+
+        <!-- Card 4 -->
+        <a href="#contact" class="resource-card reveal delay-400" style="text-decoration:none;">
+          <div style="width:48px; height:48px; border-radius:2px; background:rgba(159,18,57,0.15); border:1px solid rgba(159,18,57,0.3); display:flex; align-items:center; justify-content:center; margin-bottom:1.5rem;">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="color:var(--accent)">
+              <rect x="3" y="4" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M8 2v4M16 2v4M3 10h18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h3 style="font-family:'Playfair Display',serif; font-size:1.125rem; font-weight:600; color:#FEF3C7; margin-bottom:0.75rem;">Request a Showing</h3>
+          <p style="font-size:0.875rem; color:#A8A29E; line-height:1.65;">Schedule a private showing with a local specialist at a time that works for you.</p>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════ CONTACT / FOOTER ══ -->
+  <section id="contact" style="padding:5rem 0; background:rgba(20,18,17,0.8); border-top:1px solid rgba(168,162,158,0.10);">
+    <div class="max-w-3xl mx-auto px-6 text-center reveal">
+      <p class="section-label mb-4">Get in Touch</p>
+      <h2 style="font-family:'Playfair Display',serif; font-size:clamp(1.875rem,4vw,2.75rem); font-weight:700; color:#FEF3C7; line-height:1.2; letter-spacing:-0.02em;">
+        Ready to Find Your Place<br/>on the Lake?
+      </h2>
+      <p style="font-size:1rem; color:#A8A29E; margin:1.5rem auto; max-width:480px; line-height:1.75;">
+        Whether you're buying, selling, or exploring, our network of LOZ specialists is ready to guide you from first search to closing day.
+      </p>
+
+      <!-- Simple contact form -->
+      <form onsubmit="return false;" style="max-width:480px; margin:2.5rem auto 0; text-align:left;">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+          <input type="text" placeholder="First Name" aria-label="First name"
+            style="background:rgba(42,37,34,0.6); border:1px solid rgba(168,162,158,0.2); color:#FEF3C7; padding:0.875rem 1rem; font-size:0.875rem; width:100%; outline:none; font-family:'Inter',sans-serif;"
+            onfocus="this.style.borderColor='rgba(159,18,57,0.6)'" onblur="this.style.borderColor='rgba(168,162,158,0.2)'" />
+          <input type="text" placeholder="Last Name" aria-label="Last name"
+            style="background:rgba(42,37,34,0.6); border:1px solid rgba(168,162,158,0.2); color:#FEF3C7; padding:0.875rem 1rem; font-size:0.875rem; width:100%; outline:none; font-family:'Inter',sans-serif;"
+            onfocus="this.style.borderColor='rgba(159,18,57,0.6)'" onblur="this.style.borderColor='rgba(168,162,158,0.2)'" />
+        </div>
+        <input type="email" placeholder="Email Address" aria-label="Email address"
+          style="background:rgba(42,37,34,0.6); border:1px solid rgba(168,162,158,0.2); color:#FEF3C7; padding:0.875rem 1rem; font-size:0.875rem; width:100%; outline:none; font-family:'Inter',sans-serif; margin-bottom:1rem; display:block;"
+          onfocus="this.style.borderColor='rgba(159,18,57,0.6)'" onblur="this.style.borderColor='rgba(168,162,158,0.2)'" />
+        <select aria-label="I am looking to..."
+          style="background:rgba(42,37,34,0.9); border:1px solid rgba(168,162,158,0.2); color:#A8A29E; padding:0.875rem 1rem; font-size:0.875rem; width:100%; outline:none; font-family:'Inter',sans-serif; margin-bottom:1rem;">
+          <option value="">I am looking to…</option>
+          <option value="buy">Buy a Property</option>
+          <option value="sell">Sell a Property</option>
+          <option value="invest">Investment Property</option>
+          <option value="explore">Just Exploring</option>
+        </select>
+        <textarea placeholder="Tell us about your ideal LOZ property…" rows="4" aria-label="Message"
+          style="background:rgba(42,37,34,0.6); border:1px solid rgba(168,162,158,0.2); color:#FEF3C7; padding:0.875rem 1rem; font-size:0.875rem; width:100%; outline:none; font-family:'Inter',sans-serif; resize:vertical; display:block; margin-bottom:1.25rem;"
+          onfocus="this.style.borderColor='rgba(159,18,57,0.6)'" onblur="this.style.borderColor='rgba(168,162,158,0.2)'"></textarea>
+        <button type="submit" class="btn-accent" style="width:100%; text-align:center;">Send Message</button>
+      </form>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════ FOOTER ══ -->
+  <footer style="background:#141211; padding:4rem 0 2rem;">
+    <div class="max-w-7xl mx-auto px-6">
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+
+        <!-- Brand -->
+        <div class="lg:col-span-2">
+          <div class="mb-4">
+            <span style="font-family:'Playfair Display',serif; font-size:1.375rem; font-weight:700; color:#FEF3C7; letter-spacing:0.08em;">LOZ REALTORS</span>
+            <p style="font-size:0.5625rem; letter-spacing:0.25em; text-transform:uppercase; color:#A8A29E; font-weight:500; margin-top:2px;">LAKE OF THE OZARKS</p>
+          </div>
+          <p style="font-size:0.875rem; color:#78716C; line-height:1.75; max-width:300px;">
+            The premier real estate directory for Lake of the Ozarks, Missouri — connecting buyers, sellers, and top-rated local agents.
+          </p>
+          <p style="font-size:0.8125rem; color:#57534E; margin-top:1.5rem; line-height:1.6;">
+            Lake of the Ozarks, MO 65079<br/>
+            info@lozrealtors.com<br/>
+            (573) 555-0190
+          </p>
+        </div>
+
+        <!-- Properties -->
+        <div>
+          <p style="font-size:0.6875rem; letter-spacing:0.18em; text-transform:uppercase; color:#A8A29E; font-weight:600; margin-bottom:1rem;">Properties</p>
+          <ul style="list-style:none; padding:0; display:flex; flex-direction:column; gap:0.625rem;">
+            <li><a href="properties/las-campanas.html" style="font-size:0.875rem; color:#78716C;">Las Campanas — Porto Cima</a></li>
+            <li><a href="properties/country-club.html" style="font-size:0.875rem; color:#78716C;">Country Club Dr — Lake Ozark</a></li>
+            <li><a href="properties/muirfield.html" style="font-size:0.875rem; color:#78716C;">Muirfield Dr — Sunrise Beach</a></li>
+            <li><a href="properties/torino.html" style="font-size:0.875rem; color:#78716C;">Torino Cir — Osage Beach</a></li>
+            <li><a href="properties/via-appia.html" style="font-size:0.875rem; color:#78716C;">Via Appia — Sunrise Beach</a></li>
+            <li><a href="properties/vista-court.html" style="font-size:0.875rem; color:#78716C;">Vista Court — Porto Cima</a></li>
+          </ul>
+        </div>
+
+        <!-- Neighborhoods & More -->
+        <div>
+          <p style="font-size:0.6875rem; letter-spacing:0.18em; text-transform:uppercase; color:#A8A29E; font-weight:600; margin-bottom:1rem;">Neighborhoods</p>
+          <ul style="list-style:none; padding:0; display:flex; flex-direction:column; gap:0.625rem;">
+            <li><a href="neighborhoods/porto-cima.html" style="font-size:0.875rem; color:#78716C;">Porto Cima</a></li>
+            <li><a href="neighborhoods/sunrise-beach.html" style="font-size:0.875rem; color:#78716C;">Sunrise Beach</a></li>
+            <li><a href="neighborhoods/osage-beach.html" style="font-size:0.875rem; color:#78716C;">Osage Beach</a></li>
+            <li><a href="neighborhoods/lake-ozark.html" style="font-size:0.875rem; color:#78716C;">Lake Ozark</a></li>
+            <li><a href="neighborhoods/camdenton.html" style="font-size:0.875rem; color:#78716C;">Camdenton</a></li>
+            <li><a href="resources/financing.html" style="font-size:0.875rem; color:#78716C;">Financing Guide</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- Bottom bar -->
+      <div style="border-top:1px solid rgba(168,162,158,0.08); padding-top:2rem; display:flex; flex-wrap:wrap; gap:1rem; justify-content:space-between; align-items:center;">
+        <p style="font-size:0.75rem; color:#44403C;">&copy; 2025 LOZ Realtors. All rights reserved. Lake of the Ozarks, Missouri.</p>
+        <div class="flex gap-6">
+          <a href="#" style="font-size:0.75rem; color:#44403C;">Privacy Policy</a>
+          <a href="#" style="font-size:0.75rem; color:#44403C;">Terms</a>
+          <a href="#" style="font-size:0.75rem; color:#44403C;">Fair Housing</a>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+
+  <!-- ═══════════════════════════════════════════ SCRIPTS ══ -->
+  <script>
+    // ── Ken Burns Video Player ──────────────────────────────
+    const BASE = 'https://loz-media.triggerpage.workers.dev/hero/';
+    const TOTAL = 8;
+    const DURATION = 7000; // ms per clip
+    const FADE = 1200;     // ms crossfade (matches CSS transition)
+
+    let current = 0;
+    let slideEls = [];
+    let dotEls = [];
+    let timer = null;
+    let videos = [];
+
+    function createSlide(index) {
+      const div = document.createElement('div');
+      div.className = 'hero-slide';
+      div.dataset.index = index;
+      const vid = document.createElement('video');
+      vid.src = BASE + 'hero_0' + index + '.mp4';
+      vid.muted = true;
+      vid.playsInline = true;
+      vid.loop = false;
+      vid.preload = 'none';
+      div.appendChild(vid);
+      document.getElementById('hero-slides').appendChild(div);
+      return { div, vid };
+    }
+
+    function createDots() {
+      const container = document.getElementById('hero-dots');
+      for (let i = 0; i < TOTAL; i++) {
+        const d = document.createElement('button');
+        d.className = 'hero-dot' + (i === 0 ? ' active' : '');
+        d.setAttribute('aria-label', 'Slide ' + (i + 1));
+        d.addEventListener('click', () => goTo(i));
+        container.appendChild(d);
+        dotEls.push(d);
+      }
+    }
+
+    function updateDots(idx) {
+      dotEls.forEach((d, i) => {
+        d.classList.toggle('active', i === idx);
+      });
+    }
+
+    function goTo(idx) {
+      clearTimeout(timer);
+      const prev = current;
+      current = idx;
+      // Fade out prev
+      slideEls[prev].div.classList.remove('active');
+      slideEls[prev].div.classList.add('prev');
+      setTimeout(() => {
+        slideEls[prev].div.classList.remove('prev');
+        slideEls[prev].vid.pause();
+      }, FADE + 100);
+      // Fade in current
+      slideEls[current].div.classList.add('active');
+      slideEls[current].vid.currentTime = 0;
+      slideEls[current].vid.play().catch(() => {});
+      updateDots(current);
+      // Preload next+1
+      const nextIdx = (current + 2) % TOTAL;
+      if (slideEls[nextIdx].vid.preload === 'none') {
+        slideEls[nextIdx].vid.preload = 'auto';
+        slideEls[nextIdx].vid.load();
+      }
+      timer = setTimeout(advance, DURATION);
+    }
+
+    function advance() {
+      goTo((current + 1) % TOTAL);
+    }
+
+    function initHero() {
+      // Create all slide elements
+      for (let i = 0; i < TOTAL; i++) {
+        slideEls.push(createSlide(i));
+      }
+      createDots();
+
+      // Preload first two
+      slideEls[0].vid.preload = 'auto';
+      slideEls[0].vid.load();
+      slideEls[1].vid.preload = 'auto';
+      slideEls[1].vid.load();
+
+      // Start first
+      slideEls[0].div.classList.add('active');
+      slideEls[0].vid.play().catch(() => {});
+
+      timer = setTimeout(advance, DURATION);
+    }
+
+    // ── Sticky Header ──────────────────────────────────────
+    const header = document.getElementById('site-header');
+    function handleScroll() {
+      header.classList.toggle('scrolled', window.scrollY > 80);
+    }
+    window.addEventListener('scroll', handleScroll, { passive: true });
+
+    // ── Scroll Reveal (IntersectionObserver) ───────────────
+    function initReveal() {
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+          if (e.isIntersecting) {
+            e.target.classList.add('visible');
+            obs.unobserve(e.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+      document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => obs.observe(el));
+    }
+
+    // ── Mobile Menu ────────────────────────────────────────
+    document.getElementById('menu-toggle').addEventListener('click', () => {
+      document.getElementById('mobile-menu').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    });
+    document.getElementById('menu-close').addEventListener('click', closeMobileMenu);
+    function closeMobileMenu() {
+      document.getElementById('mobile-menu').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    // ── Boot ───────────────────────────────────────────────
+    document.addEventListener('DOMContentLoaded', () => {
+      initHero();
+      initReveal();
+    });
+  </script>
+
+</body>
+</html>
