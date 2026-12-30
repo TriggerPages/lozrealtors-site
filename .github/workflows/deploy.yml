@@ -1,0 +1,38 @@
+name: Deploy
+
+# TriggerFactory site repo. Nancy (the n8n Build Line) pushes gate-green builds here.
+#   preview branch -> uploads a preview version of the worker. Live site untouched.
+#   main branch    -> deploys the live worker.
+# Secrets: CLOUDFLARE_API_TOKEN = the DEPLOY-ONLY key (vault cloudflare_triggerpage_github-deploy-token,
+# set with ~/scripts/factory_repo_secrets.py), never the operator token. CLOUDFLARE_ACCOUNT_ID.
+# No local wrangler anywhere. This repo is the only road to the worker.
+
+on:
+  push:
+    branches: [main, preview]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Live deploy (main)
+        if: github.ref == 'refs/heads/main'
+        run: npx --yes wrangler@4 deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      - name: Preview version (preview branch, live untouched)
+        if: github.ref == 'refs/heads/preview'
+        run: npx --yes wrangler@4 versions upload --preview-alias preview --message "preview ${GITHUB_SHA::7}"
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
